@@ -1,0 +1,30 @@
+// Put your image and PDF files under dist/assets, then add their relative paths here.
+const profile = {
+  name: 'Sujin Hong',
+  role: 'Visiting Student Researcher',
+  affiliation: 'MIT Laser Biomedical Research Center',
+  education: 'M.S. Candidate · Dongguk University (expected Feb 2027)',
+  bio: 'My graduate research focuses on synthesizing silver nanowires and using Raman spectroscopy to characterize and test SERS sensors. My other research includes continuum robotics and Raman analysis of acoustically levitated droplets at MIT.',
+  photo: 'sujin-hong.jpg',
+  emails: ['hongsj_21280@dgu.ac.kr', 'sujin812@mit.edu'],
+  linkedin: 'https://www.linkedin.com/in/sujin-hong-66572a442/',
+  resume: '',
+};
+
+const projectLinks = {
+  vehicle: { label: 'MACARON team website', href: 'https://dgu-macaron.com/' },
+  sers: { label: 'Read the AgNW SERS paper', href: 'https://doi.org/10.1016/j.snb.2026.141043' },
+};
+
+// Example: vehicle: [{ src: 'vehicle-test.jpg', alt: 'Vehicle at FMTC', caption: 'Field testing at FMTC' }]
+// The first image also appears on the project card.
+const projectPhotos = {
+  vehicle: [{
+    src: 'vehicle-frame.jpg',
+    alt: 'Metal frame mounted on the student-built vehicle chassis',
+    caption: 'Vehicle frame during assembly',
+  }],
+  robot: [],
+  sers: [],
+  mit: [],
+};
