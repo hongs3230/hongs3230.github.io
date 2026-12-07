@@ -12,8 +12,13 @@ const profile = {
 };
 
 const projectLinks = {
-  vehicle: { label: 'MACARON team website', href: 'https://dgu-macaron.com/' },
-  sers: { label: 'Read the AgNW SERS paper', href: 'https://doi.org/10.1016/j.snb.2026.141043' },
+  vehicle: [{ label: 'MACARON team website', href: 'https://dgu-macaron.com/' }],
+  sers: [{ label: 'Read the AgNW SERS paper', href: 'https://doi.org/10.1016/j.snb.2026.141043' }],
+  mit: [
+    { label: 'Watch a droplet being placed in the levitator', href: 'https://www.youtube.com/shorts/cWAKsPNOYS8' },
+    { label: 'Watch a levitated PBS droplet evaporate', href: 'https://www.youtube.com/shorts/kGt2WpF3OJI' },
+    { label: 'More demos on YouTube Shorts', href: 'https://www.youtube.com/@mecha_hong/shorts' },
+  ],
 };
 
 // Example: vehicle: [{ src: 'vehicle-test.jpg', alt: 'Vehicle at FMTC', caption: 'Field testing at FMTC' }]

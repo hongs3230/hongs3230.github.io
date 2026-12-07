@@ -90,11 +90,15 @@ function openCase(key) {
   const title = element('h2', project.title);
   title.id = 'case-title';
   content.replaceChildren(element('p', project.kicker, 'eyebrow'), title, element('p', project.summary));
-  const related = projectLinks[key];
-  if (related) {
-    const link = element('a', related.label);
-    link.href = related.href;
-    content.append(link);
+  const relatedLinks = projectLinks[key] ?? [];
+  if (relatedLinks.length) {
+    const resources = element('div', '', 'links');
+    for (const { label, href } of relatedLinks) {
+      const link = element('a', label);
+      link.href = href;
+      resources.append(link);
+    }
+    content.append(resources);
   }
   addSection('Engineering question', element('p', project.question));
   addSection('My contributions', list(project.roles));
