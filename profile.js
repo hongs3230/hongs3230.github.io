@@ -41,7 +41,21 @@ const projectPhotos = {
       caption: 'Vehicle frame during assembly',
     },
   ],
-  robot: [],
-  sers: [],
-  mit: [],
+  robot: [{
+    src: 'continuum-alternative.webp',
+    alt: 'White segmented continuum robot prototype bending in an S shape',
+    caption: 'Continuum robot prototype in a bent configuration',
+  }],
+  sers: [{
+    src: 'agnw-sem-samples.webp',
+    alt: 'Silver nanowire samples mounted on a circular holder for SEM imaging',
+    caption: 'AgNW samples prepared for scanning electron microscopy (SEM)',
+  }],
+  mit: [{
+    src: 'https://i.ytimg.com/vi/cWAKsPNOYS8/maxresdefault.jpg',
+    alt: 'Video thumbnail for the acoustic levitation demonstration',
+    caption: 'Acoustic levitation demonstration',
+    videoUrl: 'https://www.youtube.com/shorts/cWAKsPNOYS8',
+    videoLabel: 'Watch the levitation demo',
+  }],
 };

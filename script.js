@@ -43,6 +43,13 @@ function photo({ src, alt }, className) {
   return image;
 }
 
+function videoPreview(item, className) {
+  const link = element('a', '', className);
+  link.href = item.videoUrl;
+  link.append(photo({ ...item, alt: '' }), element('span', '▶ ' + item.videoLabel, 'video-preview-label'));
+  return link;
+}
+
 const fields = ['name', 'role', 'affiliation', 'education', 'bio'];
 for (const field of fields) {
   document.querySelectorAll('[data-' + field + ']').forEach(node => {
@@ -128,10 +135,11 @@ for (const card of document.querySelectorAll('[data-project]')) {
   const key = card.dataset.project;
   const cover = projectPhotos[key][0];
   if (cover) {
-    const image = photo(cover, 'cover');
+    const preview = cover.videoUrl ? videoPreview(cover, 'video-preview cover') : photo(cover, 'cover');
+    const image = cover.videoUrl ? preview.querySelector('img') : preview;
     image.loading = 'lazy';
-    image.addEventListener('error', () => image.remove());
-    card.prepend(image);
+    if (!cover.videoUrl) image.addEventListener('error', () => image.remove());
+    card.prepend(preview);
   }
   card.querySelector('button').addEventListener('click', () => openCase(key));
 }
