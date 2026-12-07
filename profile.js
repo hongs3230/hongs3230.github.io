@@ -24,11 +24,23 @@ const projectLinks = {
 // Example: vehicle: [{ src: 'vehicle-test.jpg', alt: 'Vehicle at FMTC', caption: 'Field testing at FMTC' }]
 // The first image also appears on the project card.
 const projectPhotos = {
-  vehicle: [{
-    src: 'vehicle-frame.jpg',
-    alt: 'Metal frame mounted on the student-built vehicle chassis',
-    caption: 'Vehicle frame during assembly',
-  }],
+  vehicle: [
+    {
+      src: 'vehicle-cowl-installed.webp',
+      alt: 'MACARON’s autonomous competition vehicle with an orange, black, and white body shell',
+      caption: 'Completed vehicle with the cowl installed',
+    },
+    {
+      src: 'vehicle-cowl-cad.webp',
+      alt: 'CAD model of the vehicle cowl showing its outer panels and wheel openings',
+      caption: 'Vehicle cowl CAD model',
+    },
+    {
+      src: 'vehicle-frame.jpg',
+      alt: 'Metal frame mounted on the student-built vehicle chassis',
+      caption: 'Vehicle frame during assembly',
+    },
+  ],
   robot: [],
   sers: [],
   mit: [],
