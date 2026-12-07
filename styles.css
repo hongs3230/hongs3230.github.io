@@ -21,7 +21,7 @@ button { font: inherit; cursor: pointer; }
 .nav div { display: flex; gap: clamp(.8rem, 3vw, 2rem); flex-wrap: wrap; }
 .nav a { color: var(--ink); text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
-.wordmark { font-weight: 700; }
+.wordmark { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; }
 .intro { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(12rem, 25%); gap: clamp(2rem, 8vw, 6rem); padding-block: clamp(3rem, 8vw, 6.5rem); }
 .eyebrow, .meta { margin: 0; color: var(--muted); font-size: .875rem; }
 .eyebrow { color: var(--accent); letter-spacing: .11em; text-transform: uppercase; font-weight: 650; }
