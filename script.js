@@ -23,7 +23,7 @@ const cases={
      'The pilot comparison showed that drying time alone was insufficient to explain differences in Raman intensity.',
      'Glucose-related measurements were sensitive to sampling position and focus. The next step is to standardize both before comparing spatial uniformity and repeatability across independent droplets.',
    ],
-   relatedResearch: 'In a separate tissue imaging study, I worked on matching Raman-mapped regions to MLH1-stained microscopy images to support cell-level labeling.',
+   relatedResearch: 'In a separate tissue imaging study at MIT, I mapped tissue sections with Raman spectroscopy before performing MLH1 immunohistochemical (IHC) staining. I aligned the stained microscopy images with the Raman maps to link spatial Raman measurements with cell-level IHC labels.',
  }
 };
 const dialog = document.querySelector('#case-dialog');
