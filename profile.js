@@ -15,9 +15,33 @@ const projectLinks = {
   vehicle: [{ label: 'MACARON team website', href: 'https://dgu-macaron.com/' }],
   sers: [{ label: 'Read the AgNW SERS paper', href: 'https://doi.org/10.1016/j.snb.2026.141043' }],
   mit: [
-    { label: 'Watch a droplet being placed in the levitator', href: 'https://www.youtube.com/shorts/cWAKsPNOYS8' },
-    { label: 'Watch a levitated PBS droplet evaporate', href: 'https://www.youtube.com/shorts/kGt2WpF3OJI' },
     { label: 'More demos on YouTube Shorts', href: 'https://www.youtube.com/@mecha_hong/shorts' },
+  ],
+};
+
+const projectVideos = {
+  robot: [{ id: 'GDZm9RIosMo', label: 'Continuum robot prototype v1' }],
+  mit: [
+    { id: 'cWAKsPNOYS8', label: 'Placing a droplet in the levitator', short: true },
+    { id: 'JQ6WTgv3h2M', label: 'Laser on a PBS droplet', short: true },
+    { id: 'kGt2WpF3OJI', label: 'Levitated PBS droplet evaporation', short: true },
+    { id: '4YGaOCwW7E4', label: 'Minimum DI water droplet', short: true },
+    { id: 'zyytTD3n778', label: 'Maximum DI water droplet', short: true },
+    { id: 'Sv3MRxSllaI', label: 'Voltage adjustment for stable levitation', short: true },
+    { id: 'uOFFjvx4vM4', label: 'Acoustically levitated flower', short: true },
+  ],
+  resqbot: [{ id: 'Rfoh36dUj_c', label: 'ResQBot prototype demonstration' }],
+  'robotic-arm': [{ id: 'j3z4sJhBGJ0', label: 'Block stacking practice' }],
+  'mini-pupper': [{ id: 'RjZEYN5oIKY', label: 'Mini Pupper demonstration' }],
+  'line-follower': [{ id: '-IDINoGhkSo', label: 'Line-following robot demonstration', short: true }],
+  piper: [
+    { id: 'S3Rnd7kqgMQ', label: 'PiPER pick-and-place task' },
+    { id: 'PRP7Ex1tLNI', label: 'Repeat motion with PiPER on Unitree' },
+    { id: '2D_GOmNwsr4', label: 'PiPER on a Unitree quadruped', short: true },
+  ],
+  unitree: [
+    { id: 'iLjEuiuDHjE', label: 'Autonomous mapping with Unitree' },
+    { id: 'lQfa3mZ0ipk', label: 'Two Unitree robots collaborating' },
   ],
 };
 

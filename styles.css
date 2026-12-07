@@ -63,6 +63,11 @@ h3 { font-size: 1.25rem; margin: .45rem 0; }
 .video-preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .video-preview-label { position: absolute; inset-block-end: .65rem; inset-inline-start: .65rem; max-width: calc(100% - 1.3rem); border-radius: .35rem; padding: .2rem .5rem; color: #fff; background: #172539; font-size: .875rem; }
 .video-preview:hover .video-preview-label { text-decoration: underline; }
+.video-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .9rem; width: 100%; }
+.project-card > .video-gallery { margin: .4rem 0 .65rem; }
+.video-demo { display: grid; align-content: start; gap: .3rem; font-size: .875rem; }
+.video-demo .video-preview img { object-fit: cover; }
+.video-demo:hover .video-preview-label { background: var(--accent); text-decoration: none; }
 .other-projects { margin-top: 1.4rem; }
 .other-projects summary { cursor: pointer; color: var(--accent); }
 .other-projects .project-grid { margin-top: 1rem; }

@@ -50,6 +50,29 @@ function videoPreview(item, className) {
   return link;
 }
 
+function videoGallery(videos) {
+  const gallery = element('div', '', 'video-gallery');
+  for (const { id, label, short } of videos) {
+    const url = short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
+    const link = element('a', '', 'video-demo');
+    link.href = url;
+    const frame = element('span', '', 'video-preview');
+    const image = photo({ src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '' });
+    image.loading = 'lazy';
+    const play = element('span', '▶', 'video-preview-label');
+    play.setAttribute('aria-hidden', 'true');
+    frame.append(image, play);
+    link.append(frame, element('span', label));
+    gallery.append(link);
+  }
+  return gallery;
+}
+
+for (const slot of document.querySelectorAll('[data-project-videos]')) {
+  const videos = projectVideos[slot.dataset.projectVideos];
+  slot.replaceWith(videoGallery(videos));
+}
+
 const fields = ['name', 'role', 'affiliation', 'education', 'bio'];
 for (const field of fields) {
   document.querySelectorAll('[data-' + field + ']').forEach(node => {
@@ -107,6 +130,8 @@ function openCase(key) {
     }
     content.append(resources);
   }
+  const videos = projectVideos[key];
+  if (videos) addSection('Video demonstrations', videoGallery(videos));
   addSection('Engineering question', element('p', project.question));
   addSection('My contributions', list(project.roles));
   addSection('Process', list(project.flow, 'ol'));
@@ -115,7 +140,7 @@ function openCase(key) {
     addSection('Related tissue imaging work', element('p', project.relatedResearch));
   }
 
-  const media = projectPhotos[key];
+  const media = projectPhotos[key].filter(item => !item.videoUrl);
   if (media.length) {
     const gallery = element('div', '', 'media-gallery');
     for (const item of media) {
