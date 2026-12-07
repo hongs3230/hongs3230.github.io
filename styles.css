@@ -69,9 +69,13 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .video-preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .video-preview-label { position: absolute; inset-block-end: .65rem; inset-inline-start: .65rem; max-width: calc(100% - 1.3rem); border-radius: .35rem; padding: .2rem .5rem; color: #fff; background: #172539; font-size: .875rem; }
 .video-preview:hover .video-preview-label { text-decoration: underline; }
-.video-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .9rem; width: 100%; }
+.video-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .85rem 1rem; width: 100%; }
 .project-card > .video-gallery { margin: .4rem 0 .65rem; }
-.video-demo { display: grid; align-content: start; gap: .3rem; font-size: .875rem; }
+.video-demo { display: grid; gap: .35rem; font-size: .875rem; line-height: 1.35; }
+.video-demo:first-child { grid-column: 1 / -1; font-weight: 650; }
+.case-block .video-demo:first-child { max-width: 28rem; }
+.video-demo + .video-demo { grid-template-columns: minmax(0, 5rem) minmax(0, 1fr); align-items: center; gap: .55rem; }
+.video-demo + .video-demo .video-preview-label { inset-block-end: .2rem; inset-inline-start: .2rem; max-width: none; padding: .1rem .25rem; font-size: .7rem; }
 .video-demo:hover .video-preview-label { background: var(--accent); text-decoration: none; }
 .other-projects { margin-top: 1.4rem; }
 .other-projects summary { cursor: pointer; color: var(--accent); }
