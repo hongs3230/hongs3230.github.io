@@ -68,6 +68,10 @@ h3 { font-size: 1.25rem; margin: .45rem 0; }
 .other-projects .project-grid { margin-top: 1rem; }
 .project-figure { width: 100%; margin: 0 0 1rem; }
 .project-figure figcaption { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
+.instrument-photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: .45rem; }
+.instrument-photo img { height: 100%; object-fit: cover; border-radius: 0; }
+.instrument-photo--raman img { transform: scale(1.07); transform-origin: center 57%; }
+.instrument-photo--samples img { object-position: center 70%; }
 .background { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; }
 .background ul { padding-left: 1.25rem; }
 .background li + li { margin-top: .4rem; }
