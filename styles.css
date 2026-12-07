@@ -42,6 +42,10 @@ h3 { font-size: 1.25rem; margin: .45rem 0; }
 .project-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 1.35rem; border: 1px solid var(--line); border-radius: .85rem; transition: border-color .2s, background .2s; }
 .project-card:hover, .project-card:focus-within { border-color: var(--accent); background: #f9fbfd; }
 .project-card > p:not(.meta) { color: var(--muted); margin: .15rem 0 1rem; }
+.coursework-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .8rem; width: 100%; }
+.coursework-gallery figure { margin: 0; }
+.coursework-gallery img { display: block; width: 100%; height: auto; border-radius: .45rem; }
+.coursework-gallery figcaption { color: var(--muted); font-size: .875rem; margin-top: .3rem; }
 .project-card button { margin-top: auto; padding: 0; border: 0; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
 .project-card button::after { content: ""; position: absolute; inset: 0; }
 .cover { height: auto; aspect-ratio: 16 / 9; border-radius: .45rem; margin-bottom: 1rem; }
