@@ -4,7 +4,7 @@
   --accent: #19558c;
   --line: #d9e1ea;
   --surface: #f1f5fa;
-  --project-image-ratio: 16 / 9;
+  --project-image-ratio: 4 / 3;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -45,44 +45,47 @@ h3 { font-size: 1.25rem; margin: .45rem 0; }
 .project-card > p:not(.meta) { color: var(--muted); margin: .15rem 0 1rem; }
 .coursework-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .8rem; width: 100%; }
 .coursework-gallery figure { margin: 0; }
-.project-card > img.cover, .project-figure img, .coursework-gallery img, .media-gallery img, .video-preview {
+.project-card > img.cover, .project-figure img, .coursework-gallery img, .media-gallery img, .supporting-photo img, .video-preview {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: var(--project-image-ratio);
-  object-fit: contain;
+  object-fit: cover;
   background: var(--surface);
   border-radius: .45rem;
 }
-.project-card[data-project="vehicle"] > img.cover { object-fit: cover; }
+/* Keep the subject in frame when portrait originals fill the landscape cards. */
+img[src="agnw-sem-samples.webp"] { object-position: center 70%; }
+img[src="continuum-alternative.webp"] { object-position: center 10%; }
+img[src="continuum-game-board.webp"] { object-position: center 83%; }
+img[src="continuum-prototype.webp"] { object-position: center 54%; }
+img[src="sma-brake.webp"], img[src="vehicle-frame.jpg"] { object-position: center 64%; }
+img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .coursework-gallery figcaption { color: var(--muted); font-size: .875rem; margin-top: .3rem; }
 .project-card button { margin-top: auto; padding: 0; border: 0; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
 .project-card button::after { content: ""; position: absolute; inset: 0; }
 .cover { margin-bottom: 1rem; }
 .video-preview { position: relative; z-index: 1; overflow: hidden; background: var(--ink); }
-.video-preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.video-preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .video-preview-label { position: absolute; inset-block-end: .65rem; inset-inline-start: .65rem; max-width: calc(100% - 1.3rem); border-radius: .35rem; padding: .2rem .5rem; color: #fff; background: #172539; font-size: .875rem; }
 .video-preview:hover .video-preview-label { text-decoration: underline; }
 .video-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .9rem; width: 100%; }
 .project-card > .video-gallery { margin: .4rem 0 .65rem; }
 .video-demo { display: grid; align-content: start; gap: .3rem; font-size: .875rem; }
-.video-demo .video-preview img { object-fit: cover; }
 .video-demo:hover .video-preview-label { background: var(--accent); text-decoration: none; }
 .other-projects { margin-top: 1.4rem; }
 .other-projects summary { cursor: pointer; color: var(--accent); }
 .other-projects .project-grid { margin-top: 1rem; }
 .project-figure { width: 100%; margin: 0 0 1rem; }
 .project-figure figcaption { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
-.instrument-photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: .45rem; }
-.instrument-photo img { height: 100%; object-fit: cover; border-radius: 0; }
+.instrument-photo { aspect-ratio: var(--project-image-ratio); overflow: hidden; border-radius: .45rem; }
+.instrument-photo img { height: 100%; border-radius: 0; }
 .instrument-photo--raman img { transform: scale(1.07); transform-origin: center 57%; }
-.instrument-photo--samples img { object-position: center 70%; }
 .background { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; }
 .background ul { padding-left: 1.25rem; }
 .background li + li { margin-top: .4rem; }
 .background ul ul { margin-top: .35rem; }
 .supporting-photo { max-width: 23rem; margin: 1.5rem 0 0; color: var(--muted); }
-.supporting-photo img { display: block; width: 100%; height: auto; border-radius: .6rem; }
 .supporting-photo figcaption { margin-top: .4rem; }
 .experience-list article { display: grid; grid-template-columns: 8rem 1fr; border-bottom: 1px solid var(--line); padding: 1rem 0; }
 .experience-list h3, .experience-list p { margin: 0 0 .25rem; }
