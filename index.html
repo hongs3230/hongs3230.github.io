@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="Portrait of Sujin Hong">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -95,22 +95,35 @@
           <p>Designed and fabricated a legged vacuum prototype to explore how legged locomotion could help a cleaner traverse obstacles.</p>
         </article>
       </div>
-      <details class="other-projects">
+      <details class="other-projects" id="more-projects" open>
         <summary>More projects</summary>
-        <ul class="project-notes">
-          <li>
-            <strong>ResQBot — Pneumatic Soft Robot</strong>
+        <div class="project-grid">
+          <article class="project-card">
+            <h3>ResQBot — Pneumatic Soft Robot</h3>
             <p>Designed and fabricated a pneumatic soft robot prototype for search-and-rescue research. Co-authored a journal article on the robot’s design and testing.</p>
             <a href="#resqbot-publication">See the ResQBot publication</a>
-          </li>
-          <li><strong>TurtleBot Navigation</strong><p>Integrated a physical TurtleBot with a simulator to develop and test navigation in both environments.</p></li>
-          <li><strong>ToF and LiDAR Material Response</strong><p>Measured and compared how different materials affected time-of-flight and LiDAR sensor readings.</p></li>
-          <li><strong>Robotic Arm Control</strong><p>Built and controlled a robotic arm for geometric drawing and block stacking.</p></li>
-        </ul>
-        <figure class="supporting-photo">
-          <img src="robotic-arm.jpg" width="1200" height="1600" loading="lazy" alt="Benchtop robotic arm prototype with wiring and a red attachment">
-          <figcaption>Robotic arm prototype</figcaption>
-        </figure>
+          </article>
+          <article class="project-card">
+            <h3>TurtleBot Navigation</h3>
+            <p>Integrated a physical TurtleBot with a simulator to develop and test navigation in both environments.</p>
+          </article>
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="lidar-surface-test.webp" width="960" height="720" loading="lazy" alt="LiDAR on a height-adjustable platform facing a test panel">
+              <figcaption>LiDAR bench setup for surface material tests</figcaption>
+            </figure>
+            <h3>ToF and LiDAR Material Response</h3>
+            <p>Measured and compared how different materials affected time-of-flight and LiDAR sensor readings.</p>
+          </article>
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="robotic-arm.jpg" width="1200" height="1600" loading="lazy" alt="Benchtop robotic arm with a red pen mounted on its end effector">
+              <figcaption>Robotic arm prototype with a drawing attachment</figcaption>
+            </figure>
+            <h3>Robotic Arm Control</h3>
+            <p>Built and controlled a robotic arm for geometric drawing and block stacking.</p>
+          </article>
+        </div>
       </details>
     </section>
 
