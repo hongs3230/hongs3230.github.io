@@ -30,6 +30,8 @@ const projectVideos = {
     { id: '3p98ud6y9bo', label: 'Umbrella Buddy in 59 seconds', short: true },
   ],
   turtlebot: [{ id: '7Tr1HW-5cbM', label: 'TurtleBot navigation demonstration', short: true }],
+  vacuum: [{ id: 'gCyWbMDir_0', label: 'Watch the leg-assisted vacuum demo', short: true }],
+  'line-follower': [{ id: '-IDINoGhkSo', label: 'Watch the line-following robot demo', short: true }],
   mit: [
     { id: 'mmJwmMDoBis', label: 'Droplet transfer between two acoustic levitators', short: true },
   ],
