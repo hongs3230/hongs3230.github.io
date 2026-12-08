@@ -1,5 +1,24 @@
 const cases={
- vehicle:{kicker:'2021—2022 · Autonomous Driving Competition Team',title:'Autonomous Vehicle',summary:'A two-year, full-stack engineering effort spanning vehicle fabrication, sensor integration, data processing, and iterative field testing.',question:'How can a student-built autonomous platform become mechanically reliable and sensor-ready under real driving conditions?',roles:['Vehicle cowl design','Frame fabrication and assembly','IMU / GPS communication','Camera data processing','Sensor integration','Field testing and troubleshooting'],flow:['CAD & design','Frame fabrication','Sensor mounting','FMTC testing','Competition'],results:['Grand Prize — 2022 Future Mobility Urban Challenge','Silver Prize — 2021 International Student Creative Car Competition','Team Award — 2022 Creative Capstone Design Competition, Korea Chamber of Commerce and Industry','Excellence Award — 2022 IoT Home Appliance Consortium Capstone Design Competition, Dongguk University'],media:['CAD / cowl design','Frame fabrication','Field test at FMTC']},
+ vehicle: {
+   kicker: '2021–2022 · MACARON, a project team within MAC',
+   title: 'MACARON Autonomous Vehicle',
+   role: 'Hardware / Operations Team Lead',
+   summary: 'I spent two competition seasons with MACARON and served as Hardware / Operations Team Lead. I coordinated vehicle fabrication, hardware integration, maintenance, testing, and on-site competition operations.',
+   question: 'How can a student-built autonomous platform become mechanically reliable and sensor-ready under real driving conditions?',
+   roles: [
+     'Designed the vehicle cowl in CAD and contributed to frame fabrication and assembly.',
+     'Integrated sensors and worked on IMU/GPS communication and camera data processing.',
+     'Coordinated field testing and iterative troubleshooting at Seoul National University FMTC.',
+     'Organized hardware checks and competition preparation with the operations team.',
+   ],
+   flow: ['CAD and design', 'Vehicle fabrication', 'Sensor integration', 'FMTC field testing', 'Competition'],
+   results: [
+     'Grand Prize — 2022 Future Mobility Urban Challenge',
+     'Silver Prize — 2021 International Student Creative Car Competition',
+     'Team Award — 2022 Creative Capstone Design Competition, Korea Chamber of Commerce and Industry',
+     'Excellence Award — 2022 IoT Home Appliance Consortium Capstone Design Competition, Dongguk University',
+   ],
+ },
  robot:{kicker:'2024—Present · Robotics Research',title:'Continuum Robot',summary:'A continuum robotic platform developed through the complete engineering cycle—from mechanical concept and actuation to experimental validation and chemical sensing.',question:'How can a compact continuum mechanism combine controllable motion with an integrated chemical sensing payload?',roles:['Mechanical architecture and CAD','Prototype fabrication','SMA / brake mechanism development','Motion and actuation testing','Raman / SERS sensor integration'],flow:['Concept','CAD','Prototype','Actuation','Testing','Sensing integration'],results:['Established a repeatable design–build–test workflow','Developed and evaluated actuation mechanisms','Extended the platform toward robotic chemical sensing'],media:['CAD & mechanism','Actuation prototype','SERS integration']},
  sers:{kicker:'2024—Present · Sensor Development',title:'AgNW-Based SERS Sensor',summary:'A high-sensitivity SERS platform built with silver nanowire networks and characterized from fabrication through spatial Raman mapping.',question:'How can an AgNW network provide sensitive, spatially informative, and repeatable Raman enhancement?',roles:['Ag nanowire synthesis','SERS substrate fabrication','Surface modification','Raman spectroscopy and mapping','AFM / SEM characterization','Data processing','Robotic sensor integration'],flow:['AgNW synthesis','Fabrication','Surface treatment','Raman measurement','Mapping','Characterization'],results:['Evaluated sensitivity and signal reproducibility','Characterized spatial hotspot distributions','Extended the sensor toward robotic chemical sensing'],media:['SEM / AFM characterization','Raman spectrum','Mapping heatmap']},
  mit: {
@@ -119,13 +138,16 @@ function openCase(key) {
   const project = cases[key];
   const title = element('h2', project.title);
   title.id = 'case-title';
-  content.replaceChildren(element('p', project.kicker, 'eyebrow'), title, element('p', project.summary));
+  content.replaceChildren(element('p', project.kicker, 'eyebrow'), title);
+  if (project.role) content.append(element('p', project.role, 'case-role'));
+  content.append(element('p', project.summary));
   const relatedLinks = projectLinks[key] ?? [];
   if (relatedLinks.length) {
     const resources = element('div', '', 'links');
     for (const { label, href } of relatedLinks) {
       const link = element('a', label);
       link.href = href;
+      if (href.startsWith('#')) link.addEventListener('click', () => dialog.close());
       resources.append(link);
     }
     content.append(resources);
@@ -166,7 +188,13 @@ for (const card of document.querySelectorAll('[data-project]')) {
     if (!cover.videoUrl) image.addEventListener('error', () => image.remove());
     card.prepend(preview);
   }
-  card.querySelector('button').addEventListener('click', () => openCase(key));
+  card.querySelector('button').addEventListener('click', () => {
+    const bounds = card.getBoundingClientRect();
+    const limitOffset = offset => Math.max(-12, Math.min(12, offset * .08));
+    dialog.style.setProperty('--detail-x', limitOffset(bounds.left + bounds.width / 2 - innerWidth / 2) + 'px');
+    dialog.style.setProperty('--detail-y', limitOffset(bounds.top + bounds.height / 2 - innerHeight / 2) + 'px');
+    openCase(key);
+  });
 }
 
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
@@ -175,3 +203,78 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const chapterNav = document.querySelector('.chapter-index');
+if (chapterNav) {
+  const track = chapterNav.querySelector('.chapter-track');
+  const chapterLabel = chapterNav.querySelector('.chapter-current');
+  const chapterCount = chapterNav.querySelector('.chapter-count');
+  const previous = chapterNav.querySelector('[data-chapter-previous]');
+  const next = chapterNav.querySelector('[data-chapter-next]');
+  const chapters = Array.from(document.querySelectorAll('main > section[id]'), section => ({
+    section,
+    anchor: '#' + section.id,
+    heading: section.id === 'overview' ? 'Overview' : section.querySelector('h2').textContent,
+  }));
+
+  const segments = chapters.map(({ anchor, heading }) => {
+    const link = element('a', '', 'chapter-segment');
+    link.href = anchor;
+    link.title = heading;
+    link.setAttribute('aria-label', heading);
+    track.append(link);
+    return link;
+  });
+  track.style.setProperty('--chapter-count', chapters.length);
+
+  let active = -1;
+  let pendingFrame = 0;
+  const formatNumber = number => String(number).padStart(2, '0');
+
+  function setChapterControl(control, chapter) {
+    if (chapter) {
+      control.href = chapter.anchor;
+      control.removeAttribute('aria-disabled');
+    } else {
+      control.removeAttribute('href');
+      control.setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  function updateChapter() {
+    pendingFrame = 0;
+    const readingLine = Math.min(142, innerHeight * .24);
+    const tops = chapters.map(({ section }) => section.getBoundingClientRect().top);
+    const destination = Math.max(0, tops.findLastIndex(top => top <= readingLine));
+    if (destination === active) return;
+
+    // A small margin prevents repeated changes while scrolling near a boundary.
+    const margin = 10;
+    if (active >= 0 && destination > active && tops[destination] > readingLine - margin) return;
+    if (active >= 0 && destination < active && tops[active] <= readingLine + margin) return;
+
+    const chapter = chapters[destination];
+    if (active >= 0) {
+      chapters[active].section.classList.remove('chapter-entering');
+      segments[active].removeAttribute('aria-current');
+      chapter.section.dataset.direction = destination < active ? 'back' : 'forward';
+      chapter.section.classList.add('chapter-entering');
+    }
+    active = destination;
+    segments[active].setAttribute('aria-current', 'location');
+    chapterLabel.textContent = chapter.heading;
+    chapterCount.textContent = formatNumber(active + 1) + ' / ' + formatNumber(chapters.length);
+    track.style.setProperty('--chapter-active', active);
+    setChapterControl(previous, chapters[active - 1]);
+    setChapterControl(next, chapters[active + 1]);
+  }
+
+  function scheduleChapterUpdate() {
+    if (!pendingFrame) pendingFrame = requestAnimationFrame(updateChapter);
+  }
+
+  chapterNav.hidden = false;
+  updateChapter();
+  addEventListener('scroll', scheduleChapterUpdate, { passive: true });
+  addEventListener('resize', scheduleChapterUpdate, { passive: true });
+}

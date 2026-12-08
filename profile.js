@@ -4,7 +4,7 @@ const profile = {
   role: 'Visiting Student Researcher',
   affiliation: 'MIT Laser Biomedical Research Center',
   education: 'M.S. Candidate · Dongguk University (expected Feb 2027)',
-  bio: 'My graduate research focuses on synthesizing silver nanowires and using Raman spectroscopy to characterize and test SERS sensors. My other research includes continuum robotics and Raman analysis of acoustically levitated droplets at MIT.',
+  bio: 'I build and test mechanical prototypes, integrate hardware and sensors, and use experimental data to troubleshoot systems. My experience includes lab instrumentation, field testing, and leading hands-on engineering teams.',
   photo: 'sujin-hong.jpg',
   emails: ['hongsj_21280@dgu.ac.kr', 'sujin812@mit.edu'],
   linkedin: 'https://www.linkedin.com/in/sujin-hong-66572a442/',
@@ -12,7 +12,10 @@ const profile = {
 };
 
 const projectLinks = {
-  vehicle: [{ label: 'MACARON team website', href: 'https://dgu-macaron.com/' }],
+  vehicle: [
+    { label: 'MACARON team website', href: 'https://dgu-macaron.com/' },
+    { label: 'MAC club leadership', href: '#mac-club' },
+  ],
   sers: [{ label: 'Read the AgNW SERS paper', href: 'https://doi.org/10.1016/j.snb.2026.141043' }],
   mit: [
     { label: 'More demos on YouTube Shorts', href: 'https://www.youtube.com/@mecha_hong/shorts' },
