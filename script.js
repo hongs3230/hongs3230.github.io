@@ -65,31 +65,54 @@ function photo({ src, alt }, className) {
 function videoPreview(item, className) {
   const link = element('a', '', className);
   link.href = item.videoUrl;
-  link.append(photo({ ...item, alt: '' }), element('span', '▶ ' + item.videoLabel, 'video-preview-label'));
+  const image = photo({ ...item, alt: '' });
+  image.loading = 'lazy';
+  link.append(image, element('span', '▶ ' + item.videoLabel, 'video-preview-label'));
   return link;
 }
 
-function videoGallery(videos) {
+function videoUrl({ id, short }) {
+  return short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
+}
+
+function videoPoster({ id, poster }) {
+  return poster ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
+
+function videoGallery(videos, showPreview = true) {
   const gallery = element('div', '', 'video-gallery');
-  for (const { id, label, short, poster } of videos) {
-    const url = short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
+  for (const [index, video] of videos.entries()) {
     const link = element('a', '', 'video-demo');
-    link.href = url;
-    const frame = element('span', '', 'video-preview');
-    const image = photo({ src: poster ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '' });
-    image.loading = 'lazy';
-    const play = element('span', '▶', 'video-preview-label');
-    play.setAttribute('aria-hidden', 'true');
-    frame.append(image, play);
-    link.append(frame, element('span', label));
+    link.href = videoUrl(video);
+    if (showPreview && index === 0) {
+      link.classList.add('video-demo-featured');
+      const frame = element('span', '', 'video-preview');
+      const image = photo({ src: videoPoster(video), alt: '' });
+      image.loading = 'lazy';
+      const play = element('span', '▶', 'video-preview-label');
+      play.setAttribute('aria-hidden', 'true');
+      frame.append(image, play);
+      link.append(frame);
+    }
+    link.append(element('span', video.label));
     gallery.append(link);
   }
   return gallery;
 }
 
 for (const slot of document.querySelectorAll('[data-project-videos]')) {
-  const videos = projectVideos[slot.dataset.projectVideos];
-  slot.replaceWith(videoGallery(videos));
+  let videos = projectVideos[slot.dataset.projectVideos];
+  if (!slot.hasAttribute('data-video-links')) {
+    const [featured, ...related] = videos;
+    slot.parentElement.prepend(videoPreview({
+      src: videoPoster(featured),
+      videoUrl: videoUrl(featured),
+      videoLabel: featured.label,
+    }, 'video-preview cover'));
+    videos = related;
+  }
+  if (videos.length) slot.replaceWith(videoGallery(videos, false));
+  else slot.remove();
 }
 
 const fields = ['name', 'role', 'affiliation', 'education', 'bio'];
@@ -153,7 +176,7 @@ function openCase(key) {
     content.append(resources);
   }
   const videos = projectVideos[key];
-  if (videos) addSection('Video demonstrations', videoGallery(videos));
+  if (videos) addSection('Video demonstrations', videoGallery(videos, !projectPhotos[key][0].videoUrl));
   addSection('Engineering question', element('p', project.question));
   addSection('My contributions', list(project.roles));
   addSection('Process', list(project.flow, 'ol'));
@@ -162,7 +185,7 @@ function openCase(key) {
     addSection('Related tissue imaging work', element('p', project.relatedResearch));
   }
 
-  const media = projectPhotos[key].filter(item => !item.videoUrl);
+  const media = projectPhotos[key].slice(1);
   if (media.length) {
     const gallery = element('div', '', 'media-gallery');
     for (const item of media) {
@@ -183,9 +206,10 @@ for (const card of document.querySelectorAll('[data-project]')) {
   const cover = projectPhotos[key][0];
   if (cover) {
     const preview = cover.videoUrl ? videoPreview(cover, 'video-preview cover') : photo(cover, 'cover');
-    const image = cover.videoUrl ? preview.querySelector('img') : preview;
-    image.loading = 'lazy';
-    if (!cover.videoUrl) image.addEventListener('error', () => image.remove());
+    if (!cover.videoUrl) {
+      preview.loading = 'lazy';
+      preview.addEventListener('error', () => preview.remove());
+    }
     card.prepend(preview);
   }
   card.querySelector('button').addEventListener('click', () => {

@@ -125,7 +125,7 @@ h3 { font-size: 1.25rem; margin: .45rem 0; }
 .section::before { content: ""; position: absolute; top: -1px; left: 0; width: 4.5rem; height: 1px; background: #286192; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 @media (min-width: 53rem) {
-  .graduate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .three-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .project-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 1.15rem; border: 1px solid var(--line); border-top: 2px solid #4c7eab; border-radius: .25rem; background: #fff; transition: border-color .2s, background .2s; }
 .project-card .meta { font: .73rem var(--technical-type); }
@@ -157,13 +157,11 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .video-preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .video-preview-label { position: absolute; inset-block-end: .65rem; inset-inline-start: .65rem; max-width: calc(100% - 1.3rem); border-radius: .35rem; padding: .2rem .5rem; color: #fff; background: #172539; font-size: .875rem; }
 .video-preview:hover .video-preview-label { text-decoration: underline; }
-.video-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .85rem 1rem; width: 100%; }
+.video-gallery { display: grid; justify-items: start; gap: .55rem; width: 100%; }
 .project-card > .video-gallery { margin: .4rem 0 .65rem; }
 .video-demo { display: grid; gap: .35rem; font-size: .875rem; line-height: 1.35; }
-.video-demo:first-child { grid-column: 1 / -1; font-weight: 650; }
-.case-block .video-demo:first-child { max-width: 28rem; }
-.video-demo + .video-demo { grid-template-columns: minmax(0, 5rem) minmax(0, 1fr); align-items: center; gap: .55rem; }
-.video-demo + .video-demo .video-preview-label { inset-block-end: .2rem; inset-inline-start: .2rem; max-width: none; padding: .1rem .25rem; font-size: .7rem; }
+.video-demo-featured { width: 100%; font-weight: 650; }
+.case-block .video-demo-featured { max-width: 28rem; }
 .video-demo:hover .video-preview-label { background: var(--accent); text-decoration: none; }
 .other-projects { margin-top: 1.4rem; }
 .other-projects summary { cursor: pointer; color: var(--accent); }
