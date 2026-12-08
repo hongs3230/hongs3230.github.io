@@ -144,6 +144,8 @@ h3 { font-size: 1.25rem; margin: .45rem 0; }
 }
 /* Keep the subject in frame when portrait originals fill the landscape cards. */
 img[src="agnw-sem-samples.webp"] { object-position: center 70%; }
+img.cover[src="agnw-fig-2ab.webp"] { object-fit: contain; background: white; }
+.project-card > p.figure-credit { margin: -.7rem 0 .55rem; font-size: .75rem; }
 img[src="continuum-alternative.webp"] { object-position: center 10%; }
 img[src="continuum-game-board.webp"] { object-position: center 83%; }
 img[src="continuum-prototype.webp"] { object-position: center 54%; }
@@ -192,6 +194,7 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .experience-list p:last-child { color: var(--muted); }
 .teaching-activities { color: var(--muted); margin: .55rem 0 0; padding-left: 1.2rem; }
 .teaching-activities li + li { margin-top: .25rem; }
+.experience-list .video-gallery { margin-top: .55rem; }
 .teaching-materials-heading { margin: 1.3rem 0 .3rem; }
 .teaching-materials { margin: 0; padding-left: 1.2rem; }
 .teaching-materials li + li { margin-top: .22rem; }

@@ -16,13 +16,13 @@ const projectLinks = {
     { label: 'MACARON team website', href: 'https://dgu-macaron.com/' },
     { label: 'MAC club leadership', href: '#mac-club' },
   ],
-  sers: [{ label: 'Read the AgNW SERS paper', href: 'https://doi.org/10.1016/j.snb.2026.141043' }],
+  sers: [{ label: 'Read the AgNW SERS paper (cover image: Fig. 2a–b, Park et al.)', href: 'https://doi.org/10.1016/j.snb.2026.141043' }],
 };
 
 const projectVideos = {
   vehicle: [{ id: 'y3eJ750-SPw', label: 'MACARON autonomous driving mission highlights' }],
   robot: [
-    { id: 'PyTny0VdAX4', label: 'RamanScout integrated robot demonstration' },
+    { id: 'PyTny0VdAX4', label: 'Watch RamanScout in operation' },
     { id: 'khtk7o4yeNQ', label: 'Shape-memory alloy brake tensile test' },
   ],
   umbrella: [
@@ -61,8 +61,8 @@ const projectPhotos = {
   ],
   robot: [
     {
-      src: 'continuum-alternative.webp',
-      alt: 'White segmented continuum robot prototype bending in an S shape',
+      src: 'ramanscout-integrated.webp',
+      alt: 'Yellow quadruped carrying an articulated white continuum arm in a lab test course',
     },
     {
       src: 'sma-brake.webp',
@@ -71,9 +71,8 @@ const projectPhotos = {
     },
   ],
   sers: [{
-    src: 'agnw-sem-samples.webp',
-    alt: 'Silver nanowire samples mounted on a circular holder for SEM imaging',
-    caption: 'AgNW samples prepared for scanning electron microscopy (SEM)',
+    src: 'agnw-fig-2ab.webp',
+    alt: 'SEM and TEM micrographs of silver nanowires, reproduced from Figure 2a–b of Park et al.',
   }],
   mit: [{
     src: 'https://i.ytimg.com/vi/kGt2WpF3OJI/hqdefault.jpg',

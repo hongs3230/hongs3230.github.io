@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Portrait of Sujin Hong">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="sh-monogram.svg">
-  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,15 +61,16 @@
     </nav>
 
     <section class="section" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Graduate Research</h2>
+      <h2 id="work-title">Selected Projects</h2>
       <div class="project-grid three-projects">
         <article class="project-card" data-project="robot">
-          <p class="meta">Robotics · Dongguk University</p>
-          <h3>Continuum Robot</h3>
-          <p>Designed and built continuum robot prototypes, tested actuation and braking, and integrated the arm into a quadruped sensing system.</p>
-          <button type="button" aria-label="View Continuum Robot case study">View project</button>
+          <p class="meta">Graduate research · Dongguk University</p>
+          <h3>RamanScout — Continuum Arm Brake &amp; Integration</h3>
+          <p><strong>My role: SMA brake development and integration.</strong> Built the brake system for a continuum arm mounted on a quadruped. Manuscript submission in progress.</p>
+          <button type="button" aria-label="View RamanScout brake and integration case study">View project &amp; demos</button>
         </article>
         <article class="project-card" data-project="sers">
+          <p class="figure-credit">SEM and TEM · Park et al., Fig. 2a–b</p>
           <p class="meta">Graduate research · Dongguk University</p>
           <h3>AgNW SERS &amp; Raman Analysis</h3>
           <p>Fabricated silver nanowire substrates and used Raman mapping to evaluate signal uniformity. Co-authored a journal article on the sensing platform.</p>
@@ -81,17 +82,29 @@
           <p>Repaired the levitation setup and compared two droplet drying methods. Identified sampling position and focus as sources of variation in Raman measurements.</p>
           <button type="button" aria-label="View Acoustic Levitation and Raman case study">View project</button>
         </article>
-      </div>
-    </section>
-
-    <section class="section" id="engineering-projects" aria-labelledby="engineering-projects-title">
-      <h2 id="engineering-projects-title">Mechanical Design &amp; Prototyping</h2>
-      <div class="project-grid three-projects">
         <article class="project-card">
+          <h3>Leg-Assisted Robotic Vacuum</h3>
+          <p>Designed and built a prototype to explore whether legs could help a robotic vacuum traverse obstacles.</p>
+          <div data-project-videos="vacuum"></div>
+        </article>
+        <article class="project-card" data-project="vehicle" id="integration">
+          <p class="meta">MAC project team · 2021–2022</p>
+          <h3 id="macaron-project">MACARON Autonomous Vehicle</h3>
+          <p><strong>Hardware / Operations Team Lead.</strong> Spent two competition seasons with MACARON, a team within the MAC club. Coordinated vehicle fabrication, sensor integration, field testing, and competition operations.</p>
+          <p>The team earned silver in 2021 and the Future Mobility Urban Challenge Grand Prize in 2022.</p>
+          <button type="button" aria-label="View Autonomous Vehicle case study">View project</button>
+        </article>
+        <article class="project-card" id="engineering-projects">
           <p class="meta">Capstone design</p>
           <h3>Automatic Umbrella Storage System</h3>
           <p>Designed and built a prototype that automates umbrella storage. Presented the system at capstone competitions, receiving honorable mentions for the design and project video.</p>
           <div data-project-videos="umbrella"></div>
+        </article>
+        <article class="project-card">
+          <h3>ResQBot — Pneumatic Soft Robot</h3>
+          <p>Designed and fabricated a pneumatic soft robot prototype for search-and-rescue research. Co-authored a journal article on the robot’s design and testing.</p>
+          <div data-project-videos="resqbot"></div>
+          <a href="#resqbot-publication">See the ResQBot publication</a>
         </article>
         <article class="project-card">
           <a class="video-preview cover" href="https://youtu.be/QNGl_mZ1v00">
@@ -102,81 +115,6 @@
           <h3>String-Powered Centrifuge</h3>
           <p>Designed, fabricated, and tested a manual centrifuge. Its string-driven mechanism spins the rotor without a motor or an electrical power supply.</p>
         </article>
-        <article class="project-card">
-          <h3>ResQBot — Pneumatic Soft Robot</h3>
-          <p>Designed and fabricated a pneumatic soft robot prototype for search-and-rescue research. Co-authored a journal article on the robot’s design and testing.</p>
-          <div data-project-videos="resqbot"></div>
-          <a href="#resqbot-publication">See the ResQBot publication</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="integration" aria-labelledby="integration-title">
-      <h2 id="integration-title">System Integration &amp; Testing</h2>
-      <div class="project-grid three-projects" id="more-projects">
-        <article class="project-card" data-project="vehicle">
-          <p class="meta">MAC project team · 2021–2022</p>
-          <h3 id="macaron-project">MACARON Autonomous Vehicle</h3>
-          <p><strong>Hardware / Operations Team Lead.</strong> Spent two competition seasons with MACARON, a team within the MAC club. Coordinated vehicle fabrication, sensor integration, field testing, and competition operations.</p>
-          <p>The team earned silver in 2021 and the Future Mobility Urban Challenge Grand Prize in 2022.</p>
-          <button type="button" aria-label="View Autonomous Vehicle case study">View project</button>
-        </article>
-        <article class="project-card">
-          <figure class="project-figure">
-            <img src="lidar-surface-test.webp" width="960" height="720" loading="lazy" alt="LiDAR on a height-adjustable platform facing a test panel">
-          </figure>
-          <h3>ToF and LiDAR Material Response</h3>
-          <p>Used simulation and bench tests to compare how target materials affect time-of-flight and LiDAR readings.</p>
-        </article>
-        <article class="project-card" id="hands-on">
-          <h3>Unitree &amp; PiPER Robotics</h3>
-          <p>Worked with Unitree quadrupeds on autonomous mapping and coordinated tasks. Operated a PiPER arm in pick-and-place trials and on a Unitree quadruped.</p>
-          <div data-project-videos="unitree"></div>
-        </article>
-      </div>
-      <div class="practice-carousel" id="coursework" aria-labelledby="practice-title" role="region">
-        <div class="practice-heading">
-          <h3 id="practice-title">Robotics Exercises</h3>
-          <div class="practice-controls" hidden>
-            <button type="button" aria-label="Previous exercise" aria-controls="practice-track">←</button>
-            <button type="button" aria-label="Next exercise" aria-controls="practice-track">→</button>
-          </div>
-        </div>
-        <div class="practice-track" id="practice-track" tabindex="0" aria-label="Robotics exercise cards">
-          <article class="project-card">
-            <div class="coursework-gallery">
-              <figure>
-                <img src="mini-pupper.png" width="2048" height="1536" loading="lazy" alt="Yellow and black Mini Pupper quadruped on a workbench">
-              </figure>
-            </div>
-            <h4>Mini Pupper Navigation</h4>
-            <p>Worked with the Mini Pupper quadruped, tested navigation in Gazebo, and used RViz to visualize the robot and mapping data.</p>
-            <div data-project-videos="mini-pupper" data-video-links></div>
-          </article>
-          <article class="project-card">
-            <h4>TurtleBot Navigation</h4>
-            <p>Integrated a physical TurtleBot with a simulator to develop and test navigation in both environments.</p>
-            <div data-project-videos="turtlebot"></div>
-          </article>
-          <article class="project-card">
-            <figure class="project-figure">
-              <img src="robotic-arm.jpg" width="1200" height="1600" loading="lazy" alt="Benchtop robotic arm with a red pen mounted on its end effector">
-            </figure>
-            <h4>Robotic Arm Control</h4>
-            <p>Built and controlled a robotic arm for geometric drawing and block stacking.</p>
-            <div data-project-videos="robotic-arm" data-video-links></div>
-          </article>
-          <article class="project-card">
-            <h4>Leg-Assisted Robotic Vacuum</h4>
-            <p>Designed and built a prototype to explore whether legs could help a robotic vacuum traverse obstacles.</p>
-            <div data-project-videos="vacuum"></div>
-          </article>
-          <article class="project-card">
-            <h4>Line-Following Robot</h4>
-            <p>Built a mobile robot that follows a marked line.</p>
-            <div data-project-videos="line-follower"></div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -192,7 +130,7 @@
             <p>Led hardware and operations for <a href="#macaron-project">MACARON</a>, the club’s autonomous vehicle team.</p>
           </div>
         </article>
-        <article>
+        <article id="hands-on">
           <p class="meta">Teaching</p>
           <div>
             <h3>Teaching Assistant</h3>
@@ -200,9 +138,9 @@
             <p>Created instructional materials and led hands-on robotics exercises.</p>
             <ul class="teaching-activities">
               <li>Designed and built a game board for a continuum robot exercise and guided students through the activity.</li>
-              <li>Guided students in controlling a quadruped robot.</li>
-              <li>Coached students through a challenge to pick up a paper cup with a robotic arm.</li>
+              <li>Guided Unitree quadruped control and coached students through a PiPER robotic arm pick-and-place exercise.</li>
             </ul>
+            <div data-project-videos="unitree" data-video-links></div>
           </div>
         </article>
         <article>
@@ -248,6 +186,56 @@
         </article>
       </div>
     </section>
+    <section class="section" id="additional-experience" aria-labelledby="additional-title">
+      <h2 id="additional-title">Additional Experience</h2>
+      <div class="practice-carousel" id="coursework" aria-labelledby="practice-title" role="region">
+        <div class="practice-heading">
+          <h3 id="practice-title">Lab &amp; Coursework Demos</h3>
+          <div class="practice-controls" hidden>
+            <button type="button" aria-label="Previous exercise" aria-controls="practice-track">←</button>
+            <button type="button" aria-label="Next exercise" aria-controls="practice-track">→</button>
+          </div>
+        </div>
+        <div class="practice-track" id="practice-track" tabindex="0" aria-label="Lab and coursework cards">
+          <article class="project-card">
+            <div class="coursework-gallery">
+              <figure>
+                <img src="mini-pupper.png" width="2048" height="1536" loading="lazy" alt="Yellow and black Mini Pupper quadruped on a workbench">
+              </figure>
+            </div>
+            <h4>Mini Pupper Navigation</h4>
+            <p>Worked with the Mini Pupper quadruped, tested navigation in Gazebo, and used RViz to visualize the robot and mapping data.</p>
+            <div data-project-videos="mini-pupper" data-video-links></div>
+          </article>
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="robotic-arm.jpg" width="1200" height="1600" loading="lazy" alt="Benchtop robotic arm with a red pen mounted on its end effector">
+            </figure>
+            <h4>Robotic Arm Control</h4>
+            <p>Built and controlled a robotic arm for geometric drawing and block stacking.</p>
+            <div data-project-videos="robotic-arm" data-video-links></div>
+          </article>
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="lidar-surface-test.webp" width="960" height="720" loading="lazy" alt="LiDAR on a height-adjustable platform facing a test panel">
+            </figure>
+            <h4>ToF and LiDAR Material Response</h4>
+            <p>Supported an experiment comparing how surface materials affect time-of-flight and LiDAR readings.</p>
+          </article>
+          <article class="project-card">
+            <h4>TurtleBot Navigation</h4>
+            <p>Tried TurtleBot navigation on the physical robot and in simulation.</p>
+            <div data-project-videos="turtlebot"></div>
+          </article>
+          <article class="project-card">
+            <h4>Line-Following Robot</h4>
+            <p>Built a mobile robot that follows a marked line.</p>
+            <div data-project-videos="line-follower"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section background" id="education">
       <div>
         <h2>Education</h2>
@@ -282,7 +270,7 @@
     <button class="dialog-close" type="button" aria-label="Close case study">Close</button>
     <div id="case-content"></div>
   </dialog>
-  <script src="profile.js?v=30"></script>
-  <script src="script.js?v=29"></script>
+  <script src="profile.js?v=31"></script>
+  <script src="script.js?v=31"></script>
 </body>
 </html>

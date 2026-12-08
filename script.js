@@ -19,7 +19,21 @@ const cases={
      'Excellence Award — 2022 IoT Home Appliance Consortium Capstone Design Competition, Dongguk University',
    ],
  },
- robot:{kicker:'2024—Present · Robotics Research',title:'Continuum Robot',summary:'A continuum robotic platform developed through the complete engineering cycle—from mechanical concept and actuation to experimental validation and chemical sensing.',question:'How can a compact continuum mechanism combine controllable motion with an integrated chemical sensing payload?',roles:['Mechanical architecture and CAD','Prototype fabrication','SMA / brake mechanism development','Motion and actuation testing','Raman / SERS sensor integration'],flow:['Concept','CAD','Prototype','Actuation','Testing','Sensing integration'],results:['Established a repeatable design–build–test workflow','Developed and evaluated actuation mechanisms','Extended the platform toward robotic chemical sensing'],media:['CAD & mechanism','Actuation prototype','SERS integration']},
+ robot: {
+   kicker: 'Graduate robotics research · Dongguk University',
+   title: 'RamanScout — Continuum Arm Brake & Integration',
+   role: 'Shape-memory alloy (SMA) brake development and integration',
+   summary: 'RamanScout combines a quadruped with a continuum arm for sensing in confined spaces. I was responsible for developing the SMA brake and integrating it into the arm for the combined robot.',
+   question: 'How can the continuum arm hold its configuration when deployed from a mobile quadruped?',
+   roles: [
+     'Designed and fabricated the SMA brake mechanism for the continuum arm.',
+     'Evaluated the brake prototype in tensile testing.',
+     'Integrated the brake into the arm and contributed to the quadruped–arm integration.',
+   ],
+   flow: ['Brake design and fabrication', 'Tensile testing', 'Integration with the continuum arm and quadruped'],
+   resultHeading: 'Project status',
+   results: ['The integrated system is shown in the operating demonstration.', 'Manuscript submission in progress.'],
+ },
  sers:{kicker:'2024—Present · Sensor Development',title:'AgNW-Based SERS Sensor',summary:'A high-sensitivity SERS platform built with silver nanowire networks and characterized from fabrication through spatial Raman mapping.',question:'How can an AgNW network provide sensitive, spatially informative, and repeatable Raman enhancement?',roles:['Ag nanowire synthesis','SERS substrate fabrication','Surface modification','Raman spectroscopy and mapping','AFM / SEM characterization','Data processing','Robotic sensor integration'],flow:['AgNW synthesis','Fabrication','Surface treatment','Raman measurement','Mapping','Characterization'],results:['Evaluated sensitivity and signal reproducibility','Characterized spatial hotspot distributions','Extended the sensor toward robotic chemical sensing'],media:['SEM / AFM characterization','Raman spectrum','Mapping heatmap']},
  mit: {
    kicker: 'MIT Laser Biomedical Research Center · Ongoing research',
