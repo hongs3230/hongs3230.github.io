@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Portrait of Sujin Hong">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="sh-monogram.svg">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
         <img src="sh-monogram.svg" width="32" height="32" alt="">
         <span data-name>Sujin Hong</span>
       </a>
-      <div><a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#coursework">Coursework</a><a href="#publications">Publications</a><a href="#experience">Research</a><a href="#contact" data-contact-nav hidden>Contact</a></div>
+      <div><a href="#work">Projects</a><a href="#leadership">Leadership</a><a href="#publications">Publications</a><a href="#experience">Research</a><a href="#contact" data-contact-nav hidden>Contact</a></div>
     </nav>
   </header>
   <main id="main">
@@ -134,6 +134,40 @@
           <div data-project-videos="unitree"></div>
         </article>
       </div>
+      <div class="practice-carousel" id="coursework" aria-labelledby="practice-title" role="region">
+        <div class="practice-heading">
+          <h3 id="practice-title">Robotics Exercises</h3>
+          <div class="practice-controls" hidden>
+            <button type="button" aria-label="Previous exercise" aria-controls="practice-track">←</button>
+            <button type="button" aria-label="Next exercise" aria-controls="practice-track">→</button>
+          </div>
+        </div>
+        <div class="practice-track" id="practice-track" tabindex="0" aria-label="Robotics exercise cards">
+          <article class="project-card">
+            <div class="coursework-gallery">
+              <figure>
+                <img src="mini-pupper.png" width="2048" height="1536" loading="lazy" alt="Yellow and black Mini Pupper quadruped on a workbench">
+              </figure>
+            </div>
+            <h4>Mini Pupper Navigation</h4>
+            <p>Worked with the Mini Pupper quadruped, tested navigation in Gazebo, and used RViz to visualize the robot and mapping data.</p>
+            <div data-project-videos="mini-pupper" data-video-links></div>
+          </article>
+          <article class="project-card">
+            <h4>TurtleBot Navigation</h4>
+            <p>Integrated a physical TurtleBot with a simulator to develop and test navigation in both environments.</p>
+            <div data-project-videos="turtlebot"></div>
+          </article>
+          <article class="project-card">
+            <figure class="project-figure">
+              <img src="robotic-arm.jpg" width="1200" height="1600" loading="lazy" alt="Benchtop robotic arm with a red pen mounted on its end effector">
+            </figure>
+            <h4>Robotic Arm Control</h4>
+            <p>Built and controlled a robotic arm for geometric drawing and block stacking.</p>
+            <div data-project-videos="robotic-arm" data-video-links></div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="leadership" aria-labelledby="leadership-title">
@@ -166,39 +200,6 @@
           <div><h3>Volunteer Learning Mentor</h3><p>Jung-gu University Student Mentoring Program · 2023</p><p>Provided one-on-one academic support and helped local youth explore career options. Received a commendation from the head of Seoul’s Jung-gu district on December 21, 2023.</p></div>
         </article>
       </div>
-    </section>
-
-    <section class="section" id="coursework" aria-labelledby="coursework-title">
-      <h2 id="coursework-title">Coursework &amp; Labs</h2>
-      <details class="other-projects">
-        <summary>See robotics coursework</summary>
-        <div class="project-grid">
-          <article class="project-card">
-            <p class="meta">Quadruped robotics</p>
-            <h3>Mini Pupper Navigation</h3>
-            <p>Worked with the Mini Pupper quadruped, tested navigation in Gazebo, and used RViz to visualize the robot and mapping data.</p>
-            <div class="coursework-gallery">
-              <figure>
-                <img src="mini-pupper.png" width="2048" height="1536" loading="lazy" alt="Yellow and black Mini Pupper quadruped on a workbench">
-              </figure>
-            </div>
-            <div data-project-videos="mini-pupper" data-video-links></div>
-          </article>
-          <article class="project-card">
-            <h3>TurtleBot Navigation</h3>
-            <p>Integrated a physical TurtleBot with a simulator to develop and test navigation in both environments.</p>
-            <div data-project-videos="turtlebot"></div>
-          </article>
-          <article class="project-card">
-            <figure class="project-figure">
-              <img src="robotic-arm.jpg" width="1200" height="1600" loading="lazy" alt="Benchtop robotic arm with a red pen mounted on its end effector">
-            </figure>
-            <h3>Robotic Arm Control</h3>
-            <p>Built and controlled a robotic arm for geometric drawing and block stacking.</p>
-            <div data-project-videos="robotic-arm" data-video-links></div>
-          </article>
-        </div>
-      </details>
     </section>
 
     <section class="section" id="publications">
@@ -272,6 +273,6 @@
     <div id="case-content"></div>
   </dialog>
   <script src="profile.js?v=28"></script>
-  <script src="script.js?v=28"></script>
+  <script src="script.js?v=29"></script>
 </body>
 </html>

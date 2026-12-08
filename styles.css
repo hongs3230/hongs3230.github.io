@@ -163,9 +163,19 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .video-demo-featured { width: 100%; font-weight: 650; }
 .case-block .video-demo-featured { max-width: 28rem; }
 .video-demo:hover .video-preview-label { background: var(--accent); text-decoration: none; }
-.other-projects { margin-top: 1.4rem; }
-.other-projects summary { cursor: pointer; color: var(--accent); }
-.other-projects .project-grid { margin-top: 1rem; }
+.practice-carousel { margin-top: 1.8rem; }
+.practice-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; }
+.practice-heading h3 { margin: 0; }
+.practice-controls:not([hidden]) { display: flex; gap: .45rem; }
+.practice-controls button { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .35rem; background: white; color: var(--accent); font-size: 1.15rem; }
+.practice-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.practice-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+.practice-track > .project-card { display: grid; grid-template-columns: clamp(5.25rem, 22vw, 12rem) minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-content: start; gap: .3rem .85rem; min-width: 0; padding: clamp(.7rem, 2vw, 1rem); scroll-snap-align: start; }
+.practice-track .project-card > :is(.coursework-gallery, .project-figure, .cover) { grid-area: 1 / 1 / span 3; margin: 0; align-self: start; }
+.practice-track .project-card > :is(h4, p, .video-gallery) { grid-column: 2; margin: 0; }
+.practice-track h4 { font-size: 1.04rem; }
+.practice-track .video-preview-label { font-size: 0; inset-block-end: .3rem; inset-inline-start: .3rem; }
+.practice-track .video-preview-label::after { content: "▶"; font-size: .75rem; }
 .project-figure { width: 100%; margin: 0 0 1rem; }
 .project-figure figcaption { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
 .instrument-photo { aspect-ratio: var(--project-image-ratio); overflow: hidden; border-radius: .45rem; }
@@ -198,6 +208,7 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .media-gallery figure { margin: 0; }
 .media-gallery figcaption { color: var(--muted); margin-top: .35rem; }
 @media (prefers-reduced-motion: no-preference) {
+  .practice-track { scroll-behavior: smooth; }
   .intro-copy h1 { animation: intro-text-in 280ms ease-out 280ms both; }
   .intro-copy .position { animation: intro-text-in 260ms ease-out 360ms both; }
   .intro-copy h1.name-returning { animation: intro-name-return 440ms ease-out both; }

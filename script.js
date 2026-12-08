@@ -243,6 +243,33 @@ if (profileNameHeading && 'IntersectionObserver' in window) {
   nameObserver.observe(profileNameHeading);
 }
 
+const practiceCarousel = document.querySelector('.practice-carousel');
+if (practiceCarousel) {
+  const track = practiceCarousel.querySelector('.practice-track');
+  const cards = [...track.children];
+  const controls = practiceCarousel.querySelector('.practice-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const cardLeft = card => track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+  const currentIndex = () => Math.round(track.scrollLeft / (cardLeft(cards[1]) - cardLeft(cards[0])));
+
+  function updatePracticeControls() {
+    previous.setAttribute('aria-disabled', currentIndex() <= 0);
+    next.setAttribute('aria-disabled', currentIndex() >= cards.length - 1);
+  }
+
+  function movePracticeCard(direction) {
+    const destination = cards[currentIndex() + direction];
+    if (destination) track.scrollTo({ left: cardLeft(destination) });
+  }
+
+  previous.addEventListener('click', () => movePracticeCard(-1));
+  next.addEventListener('click', () => movePracticeCard(1));
+  track.addEventListener('scroll', updatePracticeControls, { passive: true });
+  addEventListener('resize', updatePracticeControls, { passive: true });
+  updatePracticeControls();
+  controls.hidden = false;
+}
+
 const chapterNav = document.querySelector('.chapter-index');
 if (chapterNav) {
   const track = chapterNav.querySelector('.chapter-track');
