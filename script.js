@@ -79,9 +79,12 @@ function photo({ src, alt }, className) {
 function videoPreview(item, className) {
   const link = element('a', '', className);
   link.href = item.videoUrl;
+  link.setAttribute('aria-label', item.videoLabel);
   const image = photo({ ...item, alt: '' });
   image.loading = 'lazy';
-  link.append(image, element('span', '▶ ' + item.videoLabel, 'video-preview-label'));
+  const play = element('span', '▶', 'video-preview-label');
+  play.setAttribute('aria-hidden', 'true');
+  link.append(image, play);
   return link;
 }
 
@@ -96,20 +99,19 @@ function videoPoster({ id, poster }) {
 function videoGallery(videos, showPreview = true) {
   const gallery = element('div', '', 'video-gallery');
   for (const [index, video] of videos.entries()) {
-    const link = element('a', '', 'video-demo');
-    link.href = videoUrl(video);
     if (showPreview && index === 0) {
-      link.classList.add('video-demo-featured');
-      const frame = element('span', '', 'video-preview');
-      const image = photo({ src: videoPoster(video), alt: '' });
-      image.loading = 'lazy';
-      const play = element('span', '▶', 'video-preview-label');
-      play.setAttribute('aria-hidden', 'true');
-      frame.append(image, play);
-      link.append(frame);
+      gallery.append(videoPreview({
+        src: videoPoster(video),
+        videoUrl: videoUrl(video),
+        videoLabel: video.label,
+      }, 'video-preview video-demo-featured'));
+    } else {
+      const playLabel = !showPreview && videos.length > 1 ? `▶ Play ${index + 1}` : '▶ Play';
+      const link = element('a', playLabel, 'video-demo');
+      link.href = videoUrl(video);
+      link.setAttribute('aria-label', video.label);
+      gallery.append(link);
     }
-    link.append(element('span', video.label));
-    gallery.append(link);
   }
   return gallery;
 }
