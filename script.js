@@ -226,7 +226,14 @@ for (const card of document.querySelectorAll('[data-project]')) {
     }
     card.prepend(preview);
   }
-  card.querySelector('button').addEventListener('click', () => {
+  const button = card.querySelector('button');
+  const hint = element('span', '', 'case-open-hint');
+  hint.setAttribute('aria-hidden', 'true');
+  const label = element('span', '', 'case-open-hint-label');
+  label.append(element('span', '', 'case-open-icon'), element('span', 'Click to view'));
+  hint.append(label);
+  button.append(hint);
+  button.addEventListener('click', () => {
     const bounds = card.getBoundingClientRect();
     const limitOffset = offset => Math.max(-12, Math.min(12, offset * .08));
     dialog.style.setProperty('--detail-x', limitOffset(bounds.left + bounds.width / 2 - innerWidth / 2) + 'px');
@@ -263,12 +270,16 @@ if (practiceCarousel) {
   const cards = [...track.children];
   const controls = practiceCarousel.querySelector('.practice-controls');
   const [previous, next] = controls.querySelectorAll('button');
+  const position = controls.querySelector('.practice-position');
   const cardLeft = card => track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left;
   const currentIndex = () => Math.round(track.scrollLeft / (cardLeft(cards[1]) - cardLeft(cards[0])));
 
   function updatePracticeControls() {
-    previous.setAttribute('aria-disabled', currentIndex() <= 0);
-    next.setAttribute('aria-disabled', currentIndex() >= cards.length - 1);
+    const index = currentIndex();
+    previous.setAttribute('aria-disabled', index <= 0);
+    next.setAttribute('aria-disabled', index >= cards.length - 1);
+    const label = `${index + 1} / ${cards.length}`;
+    if (position.textContent !== label) position.textContent = label;
   }
 
   function movePracticeCard(direction) {
@@ -278,6 +289,33 @@ if (practiceCarousel) {
 
   previous.addEventListener('click', () => movePracticeCard(-1));
   next.addEventListener('click', () => movePracticeCard(1));
+
+  let lastWheelTime = -Infinity;
+  let wheelDirection = 0;
+  let wheelDistance = 0;
+  let wheelMoved = false;
+  track.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+
+    const direction = Math.sign(event.deltaY);
+    if (event.timeStamp - lastWheelTime > 180 || direction !== wheelDirection) {
+      wheelDistance = 0;
+      wheelMoved = false;
+    }
+    lastWheelTime = event.timeStamp;
+    wheelDirection = direction;
+
+    if (!wheelMoved && !cards[currentIndex() + direction]) return;
+    event.preventDefault();
+    if (wheelMoved) return;
+
+    const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : track.clientWidth;
+    wheelDistance += Math.abs(event.deltaY) * (event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? 1 : unit);
+    if (wheelDistance >= 28) {
+      movePracticeCard(direction);
+      wheelMoved = true;
+    }
+  }, { passive: false });
   track.addEventListener('scroll', updatePracticeControls, { passive: true });
   addEventListener('resize', updatePracticeControls, { passive: true });
   updatePracticeControls();

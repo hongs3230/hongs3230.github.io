@@ -153,7 +153,15 @@ img[src="sma-brake.webp"], img[src="vehicle-frame.jpg"] { object-position: cente
 img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .coursework-gallery figcaption { color: var(--muted); font-size: .875rem; margin-top: .3rem; }
 .project-card button { margin-top: auto; padding: 0; border: 0; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
-.project-card button::after { content: ""; position: absolute; inset: 0; }
+.project-card button::after { content: ""; position: absolute; inset: 0; cursor: pointer; }
+.case-open-hint { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; border-radius: inherit; color: white; background: rgb(15 32 50 / 44%); opacity: 0; pointer-events: none; }
+.case-open-hint-label { display: inline-flex; align-items: center; gap: .65rem; padding: .65rem 1rem; border: 1px solid rgb(255 255 255 / 55%); border-radius: .4rem; background: #172539; font-weight: 650; }
+.case-open-icon { position: relative; width: .9rem; height: .9rem; border: 2px solid currentColor; border-radius: 50%; }
+.case-open-icon::after { content: ""; position: absolute; inset: 100% auto auto 100%; width: .4rem; height: 2px; background: currentColor; transform: rotate(45deg); transform-origin: left center; }
+.project-card button:focus-visible .case-open-hint { opacity: 1; }
+@media (hover: hover) {
+  .project-card[data-project]:hover:not(:has(.video-preview:hover)) .case-open-hint { opacity: 1; }
+}
 .cover { margin-bottom: 1rem; }
 .video-preview { position: relative; z-index: 1; overflow: hidden; background: var(--ink); }
 .video-preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -168,7 +176,8 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .practice-carousel { margin-top: 1.8rem; }
 .practice-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; }
 .practice-heading h3 { margin: 0; }
-.practice-controls:not([hidden]) { display: flex; gap: .45rem; }
+.practice-controls:not([hidden]) { display: flex; align-items: center; gap: .45rem; }
+.practice-position { white-space: nowrap; font: .75rem var(--technical-type); color: var(--muted); }
 .practice-controls button { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .35rem; background: white; color: var(--accent); font-size: 1.15rem; }
 .practice-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
 .practice-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; }
@@ -211,6 +220,7 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .media-gallery figure { margin: 0; }
 .media-gallery figcaption { color: var(--muted); margin-top: .35rem; }
 @media (prefers-reduced-motion: no-preference) {
+  .case-open-hint { transition: opacity .18s ease-out; }
   .practice-track { scroll-behavior: smooth; }
   .intro-copy h1 { animation: intro-text-in 280ms ease-out 280ms both; }
   .intro-copy .position { animation: intro-text-in 260ms ease-out 360ms both; }
