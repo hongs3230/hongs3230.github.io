@@ -71,12 +71,12 @@ function videoPreview(item, className) {
 
 function videoGallery(videos) {
   const gallery = element('div', '', 'video-gallery');
-  for (const { id, label, short } of videos) {
+  for (const { id, label, short, poster } of videos) {
     const url = short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
     const link = element('a', '', 'video-demo');
     link.href = url;
     const frame = element('span', '', 'video-preview');
-    const image = photo({ src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '' });
+    const image = photo({ src: poster ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '' });
     image.loading = 'lazy';
     const play = element('span', '▶', 'video-preview-label');
     play.setAttribute('aria-hidden', 'true');

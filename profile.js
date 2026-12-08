@@ -23,8 +23,24 @@ const projectLinks = {
 };
 
 const projectVideos = {
-  robot: [{ id: 'GDZm9RIosMo', label: 'Continuum robot prototype v1' }],
+  vehicle: [{ id: 'y3eJ750-SPw', label: 'MACARON autonomous driving mission highlights' }],
+  robot: [
+    { id: 'PyTny0VdAX4', label: 'RamanScout integrated robot demonstration' },
+    { id: 'GDZm9RIosMo', label: 'Continuum robot prototype v1' },
+    { id: 'b-d-60Zv80E', label: 'Continuum robot laser targeting challenge', short: true },
+  ],
+  umbrella: [
+    { id: 'VgxE9sFBZdo', label: 'Umbrella Buddy final presentation', poster: 'umbrella-storage.webp' },
+    { id: '3p98ud6y9bo', label: 'Umbrella Buddy in 59 seconds', short: true },
+  ],
+  vacuum: [{ id: 'gCyWbMDir_0', label: 'Leg-assisted vacuum prototype demonstration', short: true }],
+  turtlebot: [{ id: '7Tr1HW-5cbM', label: 'TurtleBot navigation demonstration', short: true }],
+  'sma-brake': [
+    { id: 'khtk7o4yeNQ', label: 'SMA brake tensile test', poster: 'sma-brake.webp' },
+    { id: '-RCMHBVOgP4', label: 'SMA actuation with Arduino', short: true },
+  ],
   mit: [
+    { id: 'mmJwmMDoBis', label: 'Droplet transfer between two acoustic levitators', short: true },
     { id: 'cWAKsPNOYS8', label: 'Placing a droplet in the levitator', short: true },
     { id: 'JQ6WTgv3h2M', label: 'Laser on a PBS droplet', short: true },
     { id: 'kGt2WpF3OJI', label: 'Levitated PBS droplet evaporation', short: true },
@@ -79,10 +95,10 @@ const projectPhotos = {
     caption: 'AgNW samples prepared for scanning electron microscopy (SEM)',
   }],
   mit: [{
-    src: 'https://i.ytimg.com/vi/cWAKsPNOYS8/maxresdefault.jpg',
+    src: 'https://i.ytimg.com/vi/mmJwmMDoBis/hqdefault.jpg',
     alt: 'Video thumbnail for the acoustic levitation demonstration',
-    caption: 'Acoustic levitation demonstration',
-    videoUrl: 'https://www.youtube.com/shorts/cWAKsPNOYS8',
-    videoLabel: 'Watch the levitation demo',
+    caption: 'Droplet transfer between two acoustic levitators',
+    videoUrl: 'https://www.youtube.com/shorts/mmJwmMDoBis',
+    videoLabel: 'Watch the droplet transfer demo',
   }],
 };
