@@ -2,7 +2,7 @@
 const profile = {
   name: 'Sujin Hong',
   role: 'Visiting Student Researcher',
-  affiliation: 'MIT Laser Biomedical Research Center',
+  affiliation: 'MIT LBRC',
   education: 'M.S. Candidate · Dongguk University (expected Feb 2027)',
   bio: 'I build and test mechanical prototypes, integrate hardware and sensors, and use experimental data to troubleshoot systems. My experience includes lab instrumentation, field testing, and leading hands-on engineering teams.',
   photo: 'sujin-hong.jpg',
