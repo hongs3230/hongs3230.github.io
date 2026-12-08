@@ -200,8 +200,9 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .media-gallery figure { margin: 0; }
 .media-gallery figcaption { color: var(--muted); margin-top: .35rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .intro-copy h1 { animation: intro-text-in 260ms ease-out 35ms both; }
-  .intro-copy .position { animation: intro-text-in 260ms ease-out 105ms both; }
+  .intro-copy h1 { animation: intro-text-in 280ms ease-out 280ms both; }
+  .intro-copy .position { animation: intro-text-in 260ms ease-out 360ms both; }
+  .intro-copy h1.name-returning { animation: intro-name-return 440ms ease-out both; }
   .chapter-marker { transition: transform 230ms ease-out; }
   .section.chapter-entering { --chapter-from: .95rem; }
   .section.chapter-entering[data-direction="back"] { --chapter-from: -.95rem; }
@@ -223,6 +224,12 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 @keyframes intro-text-in {
   from { translate: 0 7px; opacity: .35; }
   to { translate: none; opacity: 1; }
+}
+@keyframes intro-name-return {
+  0% { translate: 0 9px; opacity: .58; }
+  50% { translate: 0 -3px; opacity: 1; }
+  74% { translate: 0 1px; opacity: 1; }
+  100% { translate: none; opacity: 1; }
 }
 @keyframes chapter-slide {
   from { translate: var(--chapter-from) 0; opacity: .82; }

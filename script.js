@@ -204,6 +204,21 @@ dialog.addEventListener('click', event => {
 dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+const profileNameHeading = document.querySelector('.intro-copy h1');
+if (profileNameHeading && 'IntersectionObserver' in window) {
+  let nameLeftViewport = false;
+  const nameObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) {
+      nameLeftViewport = true;
+      profileNameHeading.classList.remove('name-returning');
+    } else if (nameLeftViewport && entry.intersectionRatio >= .65) {
+      nameLeftViewport = false;
+      profileNameHeading.classList.add('name-returning');
+    }
+  }, { threshold: [0, .65] });
+  nameObserver.observe(profileNameHeading);
+}
+
 const chapterNav = document.querySelector('.chapter-index');
 if (chapterNav) {
   const track = chapterNav.querySelector('.chapter-track');
