@@ -76,17 +76,26 @@ function photo({ src, alt }, className) {
   return image;
 }
 
-function videoPreview(item, className) {
+function linkedPreview({ src, href, label, icon }, className) {
   const link = element('a', '', className);
-  link.href = item.videoUrl;
-  link.setAttribute('aria-label', item.videoLabel);
-  const image = photo({ ...item, alt: '' });
+  link.href = href;
+  link.setAttribute('aria-label', label);
+  const image = photo({ src, alt: '' });
   image.loading = 'lazy';
-  const play = element('span', '▶', 'video-preview-label');
-  play.setAttribute('aria-hidden', 'true');
-  link.append(image, play);
+  const badge = element('span', icon, 'video-preview-label');
+  badge.setAttribute('aria-hidden', 'true');
+  link.append(image, badge);
   return link;
 }
+
+function videoPreview({ src, videoUrl, videoLabel }, className) {
+  return linkedPreview({ src, href: videoUrl, label: videoLabel, icon: '▶' }, className);
+}
+
+const coverVideos = {
+  vehicle: projectVideos.vehicle[0],
+  robot: projectVideos.robot[0],
+};
 
 function coverWithVideo({ src, alt }, video, className) {
   return videoPreview({
@@ -213,7 +222,7 @@ function openCase(key) {
     }
     content.append(resources);
   }
-  const videos = projectVideos[key]?.slice(key === 'vehicle' ? 1 : 0);
+  const videos = projectVideos[key]?.filter(video => video !== coverVideos[key]);
   if (videos?.length) addSection('Video demonstrations', videoGallery(videos, !projectPhotos[key][0].videoUrl));
   addSection('Engineering question', element('p', project.question));
   addSection('My contributions', list(project.roles));
@@ -243,9 +252,19 @@ for (const card of document.querySelectorAll('[data-project]')) {
   const key = card.dataset.project;
   const cover = projectPhotos[key][0];
   if (cover) {
-    const preview = key === 'vehicle'
-      ? coverWithVideo(cover, projectVideos[key][0], 'video-preview cover')
-      : cover.videoUrl ? videoPreview(cover, 'video-preview cover') : photo(cover, 'cover');
+    let preview;
+    if (coverVideos[key]) {
+      preview = coverWithVideo(cover, coverVideos[key], 'video-preview cover');
+    } else if (key === 'sers') {
+      preview = linkedPreview({
+        src: cover.src,
+        href: projectLinks.sers[0].href,
+        label: 'Read the AgNW SERS paper',
+        icon: '↗',
+      }, 'video-preview paper-preview cover');
+    } else {
+      preview = cover.videoUrl ? videoPreview(cover, 'video-preview cover') : photo(cover, 'cover');
+    }
     if (preview instanceof HTMLImageElement) {
       preview.loading = 'lazy';
       preview.addEventListener('error', () => preview.remove());

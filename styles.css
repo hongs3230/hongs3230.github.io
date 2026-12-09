@@ -144,7 +144,6 @@ h3 { font-size: 1.25rem; margin: .45rem 0; }
 }
 /* Keep the subject in frame when portrait originals fill the landscape cards. */
 img[src="agnw-sem-samples.webp"] { object-position: center 70%; }
-img.cover[src="agnw-fig-2ab.webp"] { object-fit: contain; background: white; }
 .project-card > p.figure-credit { margin: -.7rem 0 .55rem; font-size: .75rem; }
 img[src="continuum-alternative.webp"] { object-position: center 10%; }
 img[src="continuum-game-board.webp"] { object-position: center 83%; }
@@ -154,21 +153,21 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .coursework-gallery figcaption { color: var(--muted); font-size: .875rem; margin-top: .3rem; }
 .project-card button { margin-top: auto; padding: 0; border: 0; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
 .project-card button::after { content: ""; position: absolute; inset: 0; cursor: pointer; }
-.project-card > .project-resource { position: relative; z-index: 3; }
-.project-card > .project-resource + button { margin-block-start: auto; padding-block-start: .45rem; }
 .case-open-hint { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; border-radius: inherit; color: white; background: rgb(15 32 50 / 44%); opacity: 0; pointer-events: none; }
 .case-open-hint-label { display: inline-flex; align-items: center; gap: .65rem; padding: .65rem 1rem; border: 1px solid rgb(255 255 255 / 55%); border-radius: .4rem; background: #172539; font-weight: 650; }
 .case-open-icon { position: relative; width: .9rem; height: .9rem; border: 2px solid currentColor; border-radius: 50%; }
 .case-open-icon::after { content: ""; position: absolute; inset: 100% auto auto 100%; width: .4rem; height: 2px; background: currentColor; transform: rotate(45deg); transform-origin: left center; }
 .project-card button:focus-visible .case-open-hint { opacity: 1; }
 @media (hover: hover) {
-  .project-card[data-project]:hover:not(:has(:is(.video-preview, .project-resource):hover)) .case-open-hint { opacity: 1; }
+  .project-card[data-project]:hover:not(:has(.video-preview:hover)) .case-open-hint { opacity: 1; }
 }
 .cover { margin-bottom: 1rem; }
 .video-preview { position: relative; z-index: 1; overflow: hidden; background: var(--ink); }
 .video-preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .video-preview-label { position: absolute; inset-block-end: .65rem; inset-inline-start: .65rem; border-radius: .35rem; padding: .2rem .5rem; color: #fff; background: #172539; font-size: .875rem; }
 .video-preview::after { content: "▶ Play"; position: absolute; inset: 0; display: grid; place-content: center; background: rgb(15 32 50 / 48%); color: white; font-weight: 700; opacity: 0; pointer-events: none; }
+.paper-preview img { object-fit: contain; background: white; }
+.paper-preview::after { content: "Read paper ↗"; }
 .video-preview:focus-visible::after { opacity: 1; }
 .video-preview:focus-visible .video-preview-label { opacity: 0; }
 @media (hover: hover) {
