@@ -88,6 +88,14 @@ function videoPreview(item, className) {
   return link;
 }
 
+function coverWithVideo({ src, alt }, video, className) {
+  return videoPreview({
+    src,
+    videoUrl: videoUrl(video),
+    videoLabel: alt ? `${video.label}. ${alt}` : video.label,
+  }, className);
+}
+
 function videoUrl({ id, short }) {
   return short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
 }
@@ -118,6 +126,14 @@ function videoGallery(videos, showPreview = true) {
 
 for (const slot of document.querySelectorAll('[data-project-videos]')) {
   let videos = projectVideos[slot.dataset.projectVideos];
+  if (slot.hasAttribute('data-video-thumbnails')) {
+    const gallery = element('div', '', 'video-gallery video-gallery-compact');
+    for (const video of videos) {
+      gallery.append(coverWithVideo({ src: videoPoster(video) }, video, 'video-preview'));
+    }
+    slot.replaceWith(gallery);
+    continue;
+  }
   if (!slot.hasAttribute('data-video-links')) {
     const [featured, ...related] = videos;
     slot.parentElement.prepend(videoPreview({
@@ -129,6 +145,12 @@ for (const slot of document.querySelectorAll('[data-project-videos]')) {
   }
   if (videos.length) slot.replaceWith(videoGallery(videos, false));
   else slot.remove();
+}
+
+for (const cover of document.querySelectorAll('[data-video-cover]')) {
+  const image = cover.querySelector('img');
+  const [video] = projectVideos[cover.dataset.videoCover];
+  cover.replaceWith(coverWithVideo(image, video, 'video-preview cover'));
 }
 
 const fields = ['name', 'role', 'affiliation', 'education', 'bio'];
@@ -191,8 +213,8 @@ function openCase(key) {
     }
     content.append(resources);
   }
-  const videos = projectVideos[key];
-  if (videos) addSection('Video demonstrations', videoGallery(videos, !projectPhotos[key][0].videoUrl));
+  const videos = projectVideos[key]?.slice(key === 'vehicle' ? 1 : 0);
+  if (videos?.length) addSection('Video demonstrations', videoGallery(videos, !projectPhotos[key][0].videoUrl));
   addSection('Engineering question', element('p', project.question));
   addSection('My contributions', list(project.roles));
   addSection('Process', list(project.flow, 'ol'));
@@ -221,8 +243,10 @@ for (const card of document.querySelectorAll('[data-project]')) {
   const key = card.dataset.project;
   const cover = projectPhotos[key][0];
   if (cover) {
-    const preview = cover.videoUrl ? videoPreview(cover, 'video-preview cover') : photo(cover, 'cover');
-    if (!cover.videoUrl) {
+    const preview = key === 'vehicle'
+      ? coverWithVideo(cover, projectVideos[key][0], 'video-preview cover')
+      : cover.videoUrl ? videoPreview(cover, 'video-preview cover') : photo(cover, 'cover');
+    if (preview instanceof HTMLImageElement) {
       preview.loading = 'lazy';
       preview.addEventListener('error', () => preview.remove());
     }

@@ -216,6 +216,11 @@ img[src="umbrella-storage.webp"] { object-position: center 21%; }
 .teaching-activities { color: var(--muted); margin: .55rem 0 0; padding-left: 1.2rem; }
 .teaching-activities li + li { margin-top: .25rem; }
 .experience-list .video-gallery { margin-top: .55rem; }
+.video-gallery-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 22rem;
+}
+.video-gallery-compact .video-preview-label { inset: auto auto .3rem .3rem; font-size: .75rem; }
 .teaching-materials-heading { margin: 1.3rem 0 .3rem; }
 .teaching-materials { margin: 0; padding-left: 1.2rem; }
 .teaching-materials li + li { margin-top: .22rem; }

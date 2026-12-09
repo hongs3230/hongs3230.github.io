@@ -25,10 +25,6 @@ const projectVideos = {
     { id: 'PyTny0VdAX4', label: 'Watch RamanScout in operation' },
     { id: 'khtk7o4yeNQ', label: 'Shape-memory alloy brake tensile test' },
   ],
-  umbrella: [
-    { id: 'VgxE9sFBZdo', label: 'Umbrella Buddy final presentation', poster: 'umbrella-storage.webp' },
-    { id: '3p98ud6y9bo', label: 'Umbrella Buddy in 59 seconds', short: true },
-  ],
   turtlebot: [{ id: '7Tr1HW-5cbM', label: 'TurtleBot navigation demonstration', short: true }],
   vacuum: [{ id: 'gCyWbMDir_0', label: 'Watch the leg-assisted vacuum demo', short: true }],
   'line-follower': [{ id: '-IDINoGhkSo', label: 'Watch the line-following robot demo', short: true }],
@@ -38,8 +34,10 @@ const projectVideos = {
   resqbot: [{ id: 'Rfoh36dUj_c', label: 'ResQBot prototype demonstration' }],
   'robotic-arm': [{ id: 'j3z4sJhBGJ0', label: 'Block stacking practice' }],
   'mini-pupper': [{ id: 'RjZEYN5oIKY', label: 'Mini Pupper demonstration' }],
+  lidar: [{ id: 'mLz3nUVD3gs', label: 'LiDAR point cloud acquisition for material-dependent intensity analysis' }],
   unitree: [
-    { id: 'PRP7Ex1tLNI', label: 'PiPER arm mounted on a Unitree quadruped' },
+    { id: 'S3Rnd7kqgMQ', label: 'PiPER robotic arm pick-and-place task' },
+    { id: '-RCMHBVOgP4', label: 'Shape-memory alloy control with Arduino', short: true },
     { id: 'iLjEuiuDHjE', label: 'Autonomous mapping with Unitree' },
   ],
 };
